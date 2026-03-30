@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(cp .env.example .env)",
+      "Bash(node -e \":*)",
+      "Bash(REQUIRE_ROOT=false node -e \"\nrequire\\('dotenv'\\).config\\(\\)\nprocess.env.REQUIRE_ROOT='false'\nprocess.env.JWT_SECRET='test-secret'\nprocess.env.JWT_REFRESH_SECRET='test-refresh'\ntry {\n  require\\('./server/routes/auth'\\)\n  require\\('./server/routes/accounts'\\)\n  require\\('./server/routes/dns'\\)\n  require\\('./server/routes/services'\\)\n  console.log\\('All routes OK'\\)\n} catch\\(e\\) {\n  console.error\\('ERROR:', e.message\\)\n}\n\")",
+      "Bash(npm run:*)",
+      "Bash(curl -s -X POST http://localhost:2087/api/auth/login -H \"Content-Type: application/json\" -d '{\"\"\"\"username\"\"\"\":\"\"\"\"root\"\"\"\",\"\"\"\"password\"\"\"\":\"\"\"\"changeme\"\"\"\"}')",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -sv -X POST http://localhost:2087/api/auth/login -H \"Content-Type: application/json\" -d '{\"\"\"\"username\"\"\"\":\"\"\"\"root\"\"\"\",\"\"\"\"password\"\"\"\":\"\"\"\"changeme\"\"\"\"}')",
+      "Bash(systemctl is-active:*)",
+      "Bash(firewall-cmd --list-ports)",
+      "Bash(firewall-cmd --query-port=2087/tcp)",
+      "Bash(firewall-cmd --permanent --add-port=2087/tcp)",
+      "Bash(firewall-cmd --reload)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:2087/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:2087/assets/index-DFAHhTxI.js)",
+      "Bash(curl -s http://localhost:2087/api/health)",
+      "Bash(node -e \"const icons = require\\(''lucide-react''\\); console.log\\(''MemoryStick:'', !!icons.MemoryStick\\); console.log\\(''Memory:'', !!icons.Memory\\); console.log\\(''Cpu:'', !!icons.Cpu\\)\")",
+      "Bash(node -e \"import\\(''lucide-react''\\).then\\(m => { console.log\\(''MemoryStick:'', !!m.MemoryStick\\); console.log\\(''HardDrive:'', !!m.HardDrive\\) }\\)\")",
+      "Bash(dnf install:*)",
+      "Bash(apt-get install:*)"
+    ]
+  }
+}
